@@ -1,0 +1,8 @@
+USE category_db;
+
+CREATE TABLE IF NOT EXISTS categories (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(200) NOT NULL,
+    descripcion VARCHAR(500),
+    estado VARCHAR(50) NOT NULL DEFAULT 'ACTIVO'
+);

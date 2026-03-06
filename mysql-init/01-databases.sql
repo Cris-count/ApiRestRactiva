@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS category_db;
+GRANT ALL PRIVILEGES ON category_db.* TO 'app'@'%';
+FLUSH PRIVILEGES;

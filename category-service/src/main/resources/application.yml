@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: category-service
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/category_db
+    username: app
+    password: appsecret
+    pool:
+      initial-size: 5
+      max-size: 10
+      max-idle-time: 30m
+  codec:
+    max-in-memory-size: 16MB
+
+jwt:
+  secret: mySecretKeyForJWTTokenGenerationThatIsAtLeast256BitsLongForHS256
+
+logging:
+  level:
+    org.springframework.security: INFO

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS sweets (
+    id BIGSERIAL PRIMARY KEY,
+    nombre VARCHAR(200) NOT NULL,
+    precio DECIMAL(19, 4) NOT NULL,
+    marca VARCHAR(100),
+    descripcion VARCHAR(500),
+    categoria_id BIGINT NOT NULL,
+    estado VARCHAR(50) NOT NULL DEFAULT 'ACTIVO',
+    fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

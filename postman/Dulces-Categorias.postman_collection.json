@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Dulces - Categorías API",
+    "description": "Colección para Auth, Categorías y Dulces. Flujo: 1) Crear cuenta (registro), 2) Login, 3) Usar el token en Categorías y Dulces. También puedes usar los usuarios de ejemplo (admin/user con password 'password').",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrlAuth", "value": "http://localhost:8080" },
+    { "key": "baseUrlCategories", "value": "http://localhost:8081" },
+    { "key": "baseUrlSweets", "value": "http://localhost:8082" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth Service",
+      "item": [
+        {
+          "name": "Crear cuenta (registro)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"nuevousuario\",\n  \"password\": \"password123\",\n  \"role\": \"USER\"\n}"
+            },
+            "url": "{{baseUrlAuth}}/auth/register",
+            "description": "Crea una cuenta nueva. Indica el rol: \"USER\" o \"ADMIN\". Si no envías role, se asigna USER. Mínimo: username 3 caracteres, password 6 caracteres."
+          }
+        },
+        {
+          "name": "Login (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "  console.log('Token guardado correctamente');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}"
+            },
+            "url": "{{baseUrlAuth}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (user)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "  console.log('Token guardado (user)');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"user\",\n  \"password\": \"password\"\n}"
+            },
+            "url": "{{baseUrlAuth}}/auth/login"
+          }
+        },
+        {
+          "name": "Validate token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrlAuth}}/auth/validate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Category Service",
+      "item": [
+        {
+          "name": "Listar categorías",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrlCategories}}/api/categories"
+          }
+        },
+        {
+          "name": "Crear categoría",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Chocolates\",\n  \"descripcion\": \"Dulces a base de chocolate\",\n  \"estado\": \"ACTIVO\"\n}"
+            },
+            "url": "{{baseUrlCategories}}/api/categories"
+          }
+        },
+        {
+          "name": "Obtener categoría por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrlCategories}}/api/categories/1"
+          }
+        },
+        {
+          "name": "Actualizar categoría",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Chocolates Premium\",\n  \"descripcion\": \"Chocolates de alta gama\",\n  \"estado\": \"ACTIVO\"\n}"
+            },
+            "url": "{{baseUrlCategories}}/api/categories/1"
+          }
+        },
+        {
+          "name": "Eliminar categoría",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrlCategories}}/api/categories/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sweet Service",
+      "item": [
+        {
+          "name": "Listar dulces",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrlSweets}}/api/sweets"
+          }
+        },
+        {
+          "name": "Crear dulce",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Bombón de chocolate\",\n  \"precio\": 2.50,\n  \"marca\": \"DulceCorp\",\n  \"descripcion\": \"Bombón relleno de crema\",\n  \"categoriaId\": 1,\n  \"estado\": \"ACTIVO\"\n}"
+            },
+            "url": "{{baseUrlSweets}}/api/sweets"
+          }
+        },
+        {
+          "name": "Obtener dulce por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrlSweets}}/api/sweets/1"
+          }
+        },
+        {
+          "name": "Actualizar dulce",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Bombón Premium\",\n  \"precio\": 3.00,\n  \"marca\": \"DulceCorp\",\n  \"descripcion\": \"Bombón de chocolate belga\",\n  \"categoriaId\": 1,\n  \"estado\": \"ACTIVO\"\n}"
+            },
+            "url": "{{baseUrlSweets}}/api/sweets/1"
+          }
+        },
+        {
+          "name": "Eliminar dulce",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrlSweets}}/api/sweets/1"
+          }
+        }
+      ]
+    }
+  ]
+}
